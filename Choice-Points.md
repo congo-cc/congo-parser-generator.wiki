@@ -1,9 +1,9 @@
 A *choice point* in a CongoCC grammar is a juncture where the parser must decide between two or more expansions. There are four kinds of choice point:
 
 - An optional expansion, i.e. the expansion inside a *zero or one* construct, which is written `( Foo )?` or alternatively as `[ Foo ]`
-- A repeated expansion that is possibly empty, a.k.a. *zero or more* which is written as `( Foo )*` 
-- A repeated expansion that cannot be empty, a.k.a. *one or more* which is written as `( Foo )+`
-- The expansions within a *choice construct*, i.e. n (two or more) expansions, separated by the "|" character, i.e. `Foo | Bar | Baz`
+- A repeated expansion that is possibly empty, a.k.a. *zero or more* which is written as `( Foo )*`. The `Foo` expansion is a choice point. 
+- A repeated expansion that cannot be empty, a.k.a. *one or more* which is written as `( Foo )+`. Here, the `Foo` expansion is also a choice point **but** only after the first iteration!
+- The expansions within a *choice construct*, i.e. n (two or more) expansions, separated by the "|" character, i.e. `Foo | Bar | Baz` are choice points.
 
 (Perhaps needless to say, all of these constructs can combine and nest within one another to an arbitrary level of complexity.)
 
@@ -69,7 +69,7 @@ This construct, something like `expansion1 | expansion2 |...expansionN | ... fin
         else
           final_expansion();
 
-We test the conditions in sequence until one is satisfied and then we enter that expansion and that's that.
+We test the conditions (N.B. these are called *predicates* in Parser terminology) in sequence until one is satisfied and then we enter that expansion and that's that.
 
 Well, all the above kind of begs the question of how we decide when an expansion matches the current input.
 
@@ -77,7 +77,9 @@ In the default case, this has a very simple answer:
 
 ## The Default Choice Resolution Algorithm
 
-The *default* choice resolution algorithm for whether we enter an expansion at a choice point is just to check ahead *exactly one token* and if that token *potentially* starts the expansion, then that is what we choose! 
+The *default* choice resolution algorithm for whether we enter an expansion at a choice point is just to check ahead *exactly one token* and if that token *potentially* starts the expansion, then (*right or wrong*!) that is what we choose! 
+
+We could alternatively call this the *default predicate*. Note that the term *predicate* in parsing theory just means a condition that, if satisfied, means we enter that choice.
 
 Another, more theoretical way of expressing this is:
 
@@ -103,7 +105,7 @@ Suppose you write:
 
 Then clearly the second choice, `doSomethingElse()` is never entered, because if the condition `x>1` is satisfied, then `x>0` would also have been satisfied, so we would have already entered `doSomething()` and subsequently jumped out of the if-else construct! Or, another way of putting this is that if x is 2, say, the first and second conditions match, but the first one gets it!
 
-A funny thing about all this is that, in the context of procedural programming languages, nobody considers this to be a big deal, or to be confusing. However, much of parsing theory does make a big deal out of this, and the legacy JavaCC tool would always emit (annoying) warnings in analogous situations. CongoCC (like JavaCC 21 before it) does not bother to do so, at least, as I write these lines. At some later point, some checks will probably be put in place for emitting warnings when code is clearly unreachable, since that could be helpful in some spots. But it is not a high priority either. This was actually quite annoying in legacy JavaCC, because most of the time, the warnings emitted were completely spurious!
+A funny thing about all this is that, in the context of procedural programming languages, nobody considers this to be a big deal, or to be confusing. However, much of parsing theory does make a big deal out of this, and the legacy JavaCC tool would always emit (annoying) warnings in analogous situations. CongoCC (like JavaCC 21 before it) does not bother to do so, at least, as I write these lines. At some later point, some checks will probably be put in place for emitting warnings when code is clearly unreachable, since that could be helpful in some spots. But it is not a high priority either. This was actually quite annoying in legacy JavaCC, because so much of the time, the warnings emitted were completely spurious!
 
 In any case, let's move to a concrete example. Suppose we have a choice construct like:
 
@@ -119,7 +121,7 @@ So, this leads us naturally to the next question, which is:
 
 *If the **default** resolution algorithm is not sufficient, (i.e.  expressing things the egghead academic way, the grammar is not **LL(1)** at that juncture) how do we override that default and get the behavior we actually want?*
 
-The answer is that there are several ways of doing this. However, the preferred way in CongoCC is to use the [[up-to-here|Up-To-Here]] notation. In the above example, we could achieve  what we want by rewriting the first choice above as:
+The answer is that there are several ways of doing this. However, the preferred way to express this in CongoCC is to use the [[up-to-here|Up-To-Here]] notation. In the above example, we could achieve  what we want by rewriting the first choice above as:
 
         "foo" "bar" =>|| "bam"
 
@@ -153,5 +155,5 @@ as opposed to:
 
 In fact, that was the initial motivation for the *up-to-here* syntax, the realization that these sorts of *syntactic lookaheads* tended to be unnecessarily verbose and repetitious.
 
-CongoCC also has *contextual predicates* and *assertions*, that did not exist in legacy JavaCC, but were introduced in JavaCC 21. These will be covered separately.
+CongoCC also has *contextual predicates* and *assertions*, that did not exist in legacy JavaCC, but were introduced in JavaCC 21. This is all covered in more depth [[here|Predicates]].
 
