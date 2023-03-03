@@ -2,7 +2,7 @@ Existing users of [JavaCC 21](https://javacc.com/) are strongly encouraged to mi
 
 Note, however, that CongoCC is not fully backward compatible with JavaCC 21. So let me outline the various issues in migrating:
 
-Doubtless the biggest single issue in migrating is that CongoCC removes support for all the legacy JavaCC syntax. Most of the various issues can be dealt with automatically using the syntax converter that is in [recent versions of JavaCC 21](https://javacc.com/download/javacc-full.jar). 
+Doubtless the biggest single issue in migrating is that CongoCC removes support for all the legacy JavaCC syntax. Most of the various issues can be dealt with automatically using the syntax converter that is in [recent versions of JavaCC 21](https://parsers.org/download/javacc-full.jar). 
 
      java -jar javacc-full.jar convert grammarfile 
 
@@ -13,6 +13,6 @@ There is some chance that this is all you need to do. However, it is more likely
 - There is no `XXXConstants` interface any more. If any of your own code explicitly refers to that, you will naturally need to do some adjustment. 
 - The `BaseNode` class is now generated in the node package, not the parser package. I think was a design mistake before and I take the opportunity to fix it. In any case, what with all the various import adjustments, this is just one more.
 
-Another point that should be mentioned is that you may need to put the option `LEGACY_GLITCHY_LOOKAHEAD=true` at the top of your grammar file, if you never made any adjustment for that. This is explained [here](https://javacc.com/2022/12/03/nested-lookahead-redux/). Aside from the legacy glitchy lookahead issue (that that is now off by default) it really seems to me that if you manage to get your project to build with CongoCC, it should work just as well as before. (But if that is not the case, by all means do report back!)
+Another point that should be mentioned is that you may need to put the option `LEGACY_GLITCHY_LOOKAHEAD=true` at the top of your grammar file, if you never made any adjustment for that. This is explained [here](https://parsers.org/javacc21/nested-lookahead-redux/). Aside from the legacy glitchy lookahead issue (that that is now off by default) it really seems to me that if you manage to get your project to build with CongoCC, it should work just as well as before. (But if that is not the case, by all means do report back!)
 
 
