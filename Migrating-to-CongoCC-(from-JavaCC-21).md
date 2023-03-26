@@ -1,4 +1,4 @@
-Existing users of [JavaCC 21](https://javacc.com/) are strongly encouraged to migrate to CongoCC, which is a continuation of development by the same team. CongoCC is now quite rock solid, no less so than the last builds of JavaCC 21. It already self-bootstraps (i.e. is used to build itself) and runs all the same integrated functional tests -- principally, parsers for Java, Python, and CSharp. So I would strongly encourage people to move to using Congo now. I am really quite sure that there is no reason not to. (You can pick up [a prebuilt jarfile](https://parsers.org/download/congocc-full.jar). Just try it and I think you'll see that the disruption is quite minimal.
+Existing users of [JavaCC 21](https://javacc.com/) are strongly encouraged to migrate to CongoCC, which is a continuation of development by the same team. CongoCC is now quite rock solid, no less so than the last builds of JavaCC 21. It already self-bootstraps (i.e. is used to build itself) and runs all the same integrated functional tests -- principally, parsers for Java, Python, and CSharp. (And now [Lua](https://github.com/congo-cc/congo-parser-generator/tree/main/examples/lua).) So we would strongly encourage people to move to using Congo now. There simply is no reason not to. (You can pick up [a prebuilt jarfile](https://parsers.org/download/congocc-full.jar). Just try it and I think you'll see that the disruption is quite minimal.
 
 Note, however, that CongoCC is not fully backward compatible with JavaCC 21. So let me outline the various issues in migrating:
 
@@ -8,7 +8,7 @@ Doubtless the biggest single issue in migrating is that CongoCC removes support 
 
 There is some chance that this is all you need to do. However, it is more likely, at least for non-trivial projects, that your project will not build without a few extra little tweaks. Most (probably all) of this just amounts to adjusting the various import statements. Here is a rundown of the relevant changes to be aware of: 
 
-- The tool now *always* generates two packages if you have tree building enabled: the parser package and the node package.
+- The tool now *always* generates *two* packages if you have tree building enabled: the parser package and the node package.
 - You *cannot* generate code into the default/unnamed package. If you do not specify a *parser package* or a *node package* they will be generated, as described below.
 - There is no `XXXConstants` interface any more. If any of your own code explicitly refers to that, you will naturally need to do some adjustment. 
 - The `BaseNode` class is now generated in the node package, not the parser package. I think was a design mistake before and I take the opportunity to fix it. In any case, what with all the various import adjustments, this is just one more.
