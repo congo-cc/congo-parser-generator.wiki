@@ -1,6 +1,6 @@
 A *choice point* in a CongoCC grammar is a juncture where the parser must decide between two or more expansions. There are four kinds of choice point:
 
-- An optional expansion, i.e. the expansion inside a *zero or one* construct, which is written `( Foo )?` or alternatively as `[ Foo ]`.Meanwhile,you can add `~`, which matches any unspecified expansion. i.e. `~[ Foo ]`
+- An optional expansion, i.e. the expansion inside a *zero or one* construct, which is written `( Foo )?` or alternatively as `[ Foo ]`. You also can add `~`, which matches any unspecified expansion. i.e. `~[ Foo ]`
 - A repeated expansion that is possibly empty, a.k.a. *zero or more* which is written as `( Foo )*`. The `Foo` expansion is a choice point. 
 - A repeated expansion that cannot be empty, a.k.a. *one or more* which is written as `( Foo )+`. Here, the `Foo` expansion is also a choice point **but** only after the first iteration!
 - The expansions within a *choice construct*, i.e. n (two or more) expansions, separated by the "|" character, i.e. `Foo | Bar | Baz` are choice points.
