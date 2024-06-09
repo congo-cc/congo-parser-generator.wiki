@@ -282,11 +282,11 @@ NodeOptional# :FAIL;
 ```
 The above adds the definition of the new JTB syntactic nodes and add to them methods necessary to achive the same visitor support as provided by the JTB generated equivalents.
 
-At this point, everything necessary to enable the generation by CongoCC of a tree that can be visited by code that expects a JTB tree is complete, but the visitor must undergo two very slight one-time modifications.  The are easily accomplish with you favorite editor.
+At this point, everything necessary to enable the generation by CongoCC of a tree that can be visited by code that expects a JTB tree is complete, but the visitor must undergo two very slight one-time modifications.  They are easily accomplished with you favorite editor.
 
 ## Changing the visitor(s) to work with the CongoCC JTB node trees
 
-First, the visitor must extend the `Node.Visitor` class defined by CongoCC.  This is accomplished like so.
+First, the visitor must extend the `Node.Visitor` class defined by CongoCC.  This is accomplished as follows.
 
 In your visitor, you begin with something like:
 `public class MyJtbVisitor extends DepthFirstVoidVisitor {`.
