@@ -54,11 +54,7 @@ We add the methods as such:
 ```java
 INJECT NodeToken :
     import java.util.*;
-    import com.turrettech.p3cobol.compiler.parser.AbstractToken;
-    implements AbstractToken;
-{    
-
-    
+{     
     Token token = Token.newToken(INVALID, null, 0, 0);
 
     @Override
@@ -304,7 +300,7 @@ Second, within your visitor you will have methods like:
 ```
 You must remove the `@Override` annotation if it is present (unlike JTB, you will not be overriding a specific method signature).  Within those methods you might have `super.visit(n);`. If you do, you must change them to `recurse(n);`.
 
-Finally, within the vistor methods as above you will likely have `n.accept(this);`. `n` could be an expression that resolves to a node as well.  If so, you have two choices.  Either change the `accept(this)` to `visit(n)`, or include the following in your parser source:
+Finally, within the visitor methods as above you will likely have `n.accept(this);`. `n` could be an expression that resolves to a node as well.  If so, you have two choices.  Either change the `accept(this)` to `visit(n)`, or include the following in your parser source:
 
 ```
 INJECT Node :
