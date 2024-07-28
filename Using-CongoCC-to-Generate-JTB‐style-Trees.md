@@ -6,7 +6,7 @@ If this piques your interest, here is how to do it.
 
 ## Converting your JavaCC/JTB grammar to CongoCC
 
-The first step is to render your JavaCC grammar file in a form that is acceptable to CongoCC.  At one point CongoCC maintained source compatibility with JavaCC, but it became clear that continuing to do so actually detracted from the clarity of the resulting CongoCC grammar when CongoCC's extensions were added.  The solution was to freeze the syntax of the source-compatible version of CongoCC (known as JavaCC) and add a rewriting capability to produce a conversion tool that, for most JavaCC grammars (including ones that are preprocessed by JTB), running the conversion tool results in a correct CongoCC version of the input that requires few, if any, changes by hand to be completely equivalent to the JavaCC one. 
+The first step is to render your JavaCC grammar file in a form that is acceptable to CongoCC.  At one point CongoCC maintained source compatibility with JavaCC, but it became clear that continuing to do so actually detracted from the clarity of the resulting CongoCC grammar when CongoCC's extensions were added.  The solution was to freeze the syntax of the source-compatible version of CongoCC (known as JavaCC 21) and add a rewriting capability to produce a conversion tool that, for most JavaCC grammars (including ones that are preprocessed by JTB), running the conversion tool results in a correct CongoCC version of the input that requires few, if any, changes by hand to be completely equivalent to the JavaCC original. 
 
 Information on running this conversion utility can be found [here](https://github.com/congo-cc/congo-parser-generator/wiki/Migrating-to-CongoCC-%28from-JavaCC-21%29).
 
