@@ -382,3 +382,7 @@ To use your existing JTB-style visitors with the new CongoCC-generated node tree
 You now have a CongoCC grammar that can be compiled into Java code that produces a parse tree compatible with JTB visitors—without requiring changes to the visitor logic beyond the small adjustments described above.
 
 This new capability allows you to migrate your JavaCC/JTB-based projects to CongoCC while retaining your existing tree traversal infrastructure.
+
+## Note:
+
+If any tree node annotations (i.e., denoted by "#") are used in a production, JTB-style synthetic nodes and fields will be suppressed for the associated node and all of its descendants in the same production.  If the annotation is placed on the production node itself, no JTB synthetic nodes or fields will be generated for that production.  This gives you the ability to utilize advanced CongoCC features to incrementally convert your pre-existing JTB nodes and visitors to pure-CongoCC if desired.
